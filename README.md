@@ -84,14 +84,25 @@ You've successfully run and modified your React Native App. :partying_face:
 
 # Troubleshooting
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Java/JDK Issues
 
-# Learn More
+This project uses Gradle 9.0.0, which **requires JDK 17 or later**. If you see an error like:
 
-To learn more about React Native, take a look at the following resources:
+```
+Gradle requires JVM 17 or later to run. Your build is currently configured to use JVM 11.
+```
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+You need to:
+
+1. **Install JDK 17 or later** if you haven't already (download from [Eclipse Adoptium](https://adoptium.net/))
+2. **Update your JAVA_HOME environment variable** to point to JDK 17:
+   - Windows: Set `JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.x.x.x-hotspot`
+   - macOS/Linux: Set `export JAVA_HOME=/path/to/jdk-17`
+3. The project's `android/gradle.properties` file is already configured to use JDK 17
+
+To verify your Java version:
+```sh
+java -version
+```
+
+If you're having other issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
